@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Projects/dayche-mlsystem/instrusion-detection-dvc-mlflow/mlruns/355668812868962280/3c839f8b33964433aaf2f77ef09c77fd/artifacts
+end_time: 1798559033895
+entry_point_name: ''
+experiment_id: '355668812868962280'
+lifecycle_stage: active
+run_id: 3c839f8b33964433aaf2f77ef09c77fd
+run_name: evaluation
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798559033512
+status: 3
+tags: []
+user_id: Masoud

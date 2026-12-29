@@ -1,0 +1,7 @@
+{
+    "final_train_loss": 0.009530221409715102,
+    "final_train_acc": 0.9975655388499425,
+    "final_val_loss": 0.005797765772701402,
+    "final_val_acc": 0.9985799296727076,
+    "total_epochs": 10
+}

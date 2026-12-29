@@ -1,0 +1,23 @@
+artifact_path: file:///C:/Projects/dayche-mlsystem/instrusion-detection-dvc-mlflow/mlruns/355668812868962280/models/m-224687c2664d4fe4bedd1248a7121d70/artifacts
+flavors:
+  python_function:
+    config:
+      device: null
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pytorch
+    pickle_module_name: mlflow.pytorch.pickle_module
+    python_version: 3.13.5
+  pytorch:
+    code: null
+    model_data: data
+    pytorch_version: 2.10.0+cpu
+mlflow_version: 3.6.0
+model_id: m-224687c2664d4fe4bedd1248a7121d70
+model_size_bytes: 61568
+model_uuid: m-224687c2664d4fe4bedd1248a7121d70
+prompts: null
+run_id: b2af1fd205354eecba9caf877360bccd
+utc_time_created: '2026-12-29 15:39:52.443852'

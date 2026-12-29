@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Projects/dayche-mlsystem/instrusion-detection-dvc-mlflow/mlruns/355668812868962280/models/m-2748a7623e1449338701506f0c3508f7/artifacts
+creation_timestamp: 1798559006926
+experiment_id: '355668812868962280'
+last_updated_timestamp: 1798559019429
+model_id: m-2748a7623e1449338701506f0c3508f7
+model_type: null
+name: model
+source_run_id: e86b12e5eef848de8e3261dbb08b5c2f
+status: 2
+status_message: null

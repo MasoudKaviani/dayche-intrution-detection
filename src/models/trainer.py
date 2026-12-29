@@ -32,7 +32,7 @@ class ModelTrainer:
         # Training configuration
         train_config = config.get('training', {})
         self.batch_size = train_config.get('batch_size', 256)
-        self.epochs = train_config.get('epochs', 50)
+        self.epochs = train_config.get('epochs', 10)
         self.learning_rate = train_config.get('learning_rate', 0.001)
         self.early_stopping_patience = train_config.get('early_stopping_patience', 10)
         

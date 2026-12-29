@@ -1,0 +1,107 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: C:\ProgramData\anaconda3\python.exe scripts/train.py --stage preprocess
+    deps:
+    - path: data/raw/intrusion.csv
+      hash: md5
+      md5: bb5968b42ccb571ae418484a853011f9
+      size: 22282855
+    - path: src/data/preprocessing.py
+      hash: md5
+      md5: 0a0ab695b42fd74b73d43eee881118ed
+      size: 6552
+    params:
+      params.yaml:
+        data:
+          raw_path: data/raw/intrusion.csv
+          processed_path: data/processed/
+          test_size: 0.2
+          validation_size: 0.1
+          random_state: 42
+        preprocessing:
+          normalize: true
+          handle_imbalance: true
+          sampling_strategy: 0.5
+    outs:
+    - path: data/processed/scaler.pkl
+      hash: md5
+      md5: 537c805fc43738b62d505cb8c008a1ef
+      size: 738
+    - path: data/processed/test.pkl
+      hash: md5
+      md5: 98c7d06d06416751ae441fa6d19a9d15
+      size: 3595324
+    - path: data/processed/train.pkl
+      hash: md5
+      md5: e53c767838cc7c37349a08c97d9c476d
+      size: 15379464
+  train:
+    cmd: C:\ProgramData\anaconda3\python.exe scripts/train.py --stage train
+    deps:
+    - path: data/processed/train.pkl
+      hash: md5
+      md5: e53c767838cc7c37349a08c97d9c476d
+      size: 15379464
+    - path: src/models/neural_network.py
+      hash: md5
+      md5: d367ec9b6f653736644353409edaca78
+      size: 2569
+    - path: src/models/trainer.py
+      hash: md5
+      md5: 13b04df525ea95013417632bf38f7bf0
+      size: 13052
+    params:
+      params.yaml:
+        model:
+          architecture: MLP
+          input_features: auto
+          hidden_layers:
+          - 128
+          - 64
+          - 32
+          dropout_rate: 0.3
+          activation: relu
+          output_classes: 2
+        training:
+          batch_size: 256
+          epochs: 10
+          learning_rate: 0.001
+          optimizer: adam
+          weight_decay: 0.0001
+          early_stopping_patience: 10
+          scheduler: ReduceLROnPlateau
+          scheduler_patience: 5
+    outs:
+    - path: metrics/train_metrics.json
+      hash: md5
+      md5: 3a75f1c75e5ef4647747eabbe80a7e82
+      size: 206
+    - path: models/best_model.pth
+      hash: md5
+      md5: 62990d41134e87cd760707d7781956a5
+      size: 172661
+  evaluate:
+    cmd: C:\ProgramData\anaconda3\python.exe scripts/evaluate.py
+    deps:
+    - path: data/processed/test.pkl
+      hash: md5
+      md5: 98c7d06d06416751ae441fa6d19a9d15
+      size: 3595324
+    - path: models/best_model.pth
+      hash: md5
+      md5: 62990d41134e87cd760707d7781956a5
+      size: 172661
+    - path: src/evaluation/metrics.py
+      hash: md5
+      md5: 27e25eb42bb1940411756471e32ca6c7
+      size: 8337
+    outs:
+    - path: metrics/confusion_matrix.png
+      hash: md5
+      md5: c15be9a64977c0d75a09b189e18970bf
+      size: 72346
+    - path: metrics/test_metrics.json
+      hash: md5
+      md5: 791543f80b0e4f05eaaee170140c9d4b
+      size: 341
